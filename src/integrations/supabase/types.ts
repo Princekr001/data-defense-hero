@@ -128,6 +128,24 @@ export type Database = {
         }
         Relationships: []
       }
+      safety_coach_access_state: {
+        Row: {
+          blocked_at: string
+          id: string
+          public_error: string
+        }
+        Insert: {
+          blocked_at?: string
+          id: string
+          public_error: string
+        }
+        Update: {
+          blocked_at?: string
+          id?: string
+          public_error?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
