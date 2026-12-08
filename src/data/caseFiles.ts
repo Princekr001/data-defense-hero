@@ -1,7 +1,7 @@
 import { gameScenarios } from "@/data/scenarios";
 import type { Scenario } from "@/data/scenarios";
 
-export type CaseKind = "incident" | "certification";
+export type CaseKind = "incident" | "certification" | "practical";
 
 export interface CaseFile extends Scenario {
   kind: CaseKind;
@@ -18,7 +18,11 @@ const pick = (ids: number[], kind: CaseKind): CaseFile[] =>
     .filter((s): s is Scenario => Boolean(s))
     .map((s) => ({ ...s, kind }));
 
-export const caseFiles: CaseFile[] = [...pick(INCIDENT_IDS, "incident"), ...pick(CERT_IDS, "certification")];
+export const caseFiles: CaseFile[] = [
+  ...pick(INCIDENT_IDS, "incident"),
+  ...pick(CERT_IDS, "certification"),
+  ...pick(PRACTICAL_IDS, "practical"),
+];
 
 /** Scenario topics that best match each hack-grid category. */
 const CATEGORY_MATCH: Record<string, Scenario["category"][]> = {

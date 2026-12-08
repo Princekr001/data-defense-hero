@@ -11,6 +11,13 @@ import type { CaseFile } from "@/data/caseFiles";
 const KIND_LABEL: Record<CaseFile["kind"], string> = {
   incident: "Real Incident",
   certification: "Certification",
+  practical: "Practical Scenario",
+};
+
+const KIND_CLASS: Record<CaseFile["kind"], string> = {
+  incident: "border-destructive/50 text-destructive",
+  certification: "border-primary/50 text-primary",
+  practical: "border-emerald-500/50 text-emerald-400",
 };
 
 export function CaseDetail({
@@ -38,9 +45,7 @@ export function CaseDetail({
         <div className="flex items-center gap-2 flex-wrap">
           <Badge
             variant="outline"
-            className={file.kind === "incident"
-              ? "border-destructive/50 text-destructive"
-              : "border-primary/50 text-primary"}
+            className={KIND_CLASS[file.kind]}
           >
             {file.kind === "incident" ? <FileText className="h-3 w-3 mr-1" /> : <GraduationCap className="h-3 w-3 mr-1" />}
             {KIND_LABEL[file.kind]}
@@ -160,7 +165,7 @@ export default function CaseFilesPanel({ accent = "#22d3ee", onClose }: { accent
             </div>
 
             <p className="text-sm text-white/65 leading-relaxed">
-              Real cyber-crime incidents and certification-style questions. Pick a case, make the call, see what happened.
+              Real incidents, practical safety cases, and certification-style questions. Pick a case, make the call, see what happened.
             </p>
 
             <div className="space-y-2">
@@ -176,9 +181,7 @@ export default function CaseFilesPanel({ accent = "#22d3ee", onClose }: { accent
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <Badge
                           variant="outline"
-                          className={`text-[10px] ${c.kind === "incident"
-                            ? "border-destructive/50 text-destructive"
-                            : "border-primary/50 text-primary"}`}
+                          className={`text-[10px] ${KIND_CLASS[c.kind]}`}
                         >
                           {KIND_LABEL[c.kind]}
                         </Badge>
