@@ -20,19 +20,20 @@ export type Database = {
           created_at: string
           id: string
           playtime: string
-          progress: Json
+          progress: NonNullable<Json>
           slot_id: number
           slot_name: string
           timestamp: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completion_percentage?: number
           created_at?: string
           id?: string
           playtime?: string
-          progress: Json
+          progress: NonNullable<Json>
           slot_id: number
           slot_name?: string
           timestamp?: string
@@ -44,7 +45,7 @@ export type Database = {
           created_at?: string
           id?: string
           playtime?: string
-          progress?: Json
+          progress?: NonNullable<Json>
           slot_id?: number
           slot_name?: string
           timestamp?: string
@@ -65,6 +66,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           certificates?: number
           created_at?: string
@@ -102,6 +104,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -134,6 +137,7 @@ export type Database = {
           id: string
           public_error: string
         }
+        ComputedFields: never
         Insert: {
           blocked_at?: string
           id: string

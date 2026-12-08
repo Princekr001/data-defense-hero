@@ -59,72 +59,79 @@ export default function LeaderboardPanel({ accent = "#22d3ee", myStats, defaultN
             </button>
           </div>
 
-          <div className="rounded-xl border p-3 space-y-2" style={{ borderColor: `${accent}55` }}>
-            <p className="text-xs text-white/60">
-              Your run: <span className="font-mono text-white">{myStats.xp} XP</span> ·{" "}
-              <span className="font-mono text-white">{myStats.mastery}% mastery</span> ·{" "}
-              <span className="font-mono text-white">{myStats.certificates}</span> certificate
-              {myStats.certificates === 1 ? "" : "s"}
-            </p>
-            <div className="flex gap-2">
-              <Input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your hacker name"
-                aria-label="Hacker name"
-                className="bg-white/5 border-white/15 text-white placeholder:text-white/35"
-              />
-              <Button variant="cyber" onClick={submit} disabled={busy}>
-                <UploadCloud className="h-4 w-4" /> Post
-              </Button>
+          {!userId ? (
+            <div className="rounded-xl border border-white/10 p-6 text-center text-sm text-white/65">
+              {loading
+                ? "Checking sign-in status…"
+                : "Sign in to view rankings and compete with friends."}
             </div>
-            {!userId && (
-              <p className="text-[11px] text-white/45">Sign in to post your score and compete with friends.</p>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 px-3 text-[10px] font-mono uppercase tracking-wider text-white/35">
-              <span className="w-6">#</span>
-              <span className="flex-1">Hacker</span>
-              <span className="w-14 text-right">XP</span>
-              <span className="w-12 text-right">Mast.</span>
-              <span className="w-10 text-right">Cert</span>
-            </div>
-            {rows.length === 0 && !loading && (
-              <p className="text-sm text-white/55 px-3 py-6 text-center">
-                No scores yet — be the first to post one.
-              </p>
-            )}
-            {rows.map((r, i) => {
-              const mine = r.user_id === userId;
-              return (
-                <div
-                  key={r.user_id}
-                  className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${
-                    mine ? "border-primary/50 bg-primary/10" : "border-white/10 bg-white/[0.03]"
-                  }`}
-                >
-                  <span className="w-6 font-mono font-bold" style={{ color: medal(i) }}>
-                    {i + 1}
-                  </span>
-                  <span className="flex-1 min-w-0 truncate font-semibold text-white">
-                    {r.hacker_name}
-                    {mine && <span className="ml-2 text-[10px] uppercase tracking-wider text-primary">you</span>}
-                  </span>
-                  <span className="w-14 text-right font-mono tabular-nums text-white/85">{r.xp}</span>
-                  <span className="w-12 text-right font-mono tabular-nums text-[#22d3ee] flex items-center justify-end gap-1">
-                    <Brain className="h-3 w-3" aria-hidden />
-                    {r.mastery}
-                  </span>
-                  <span className="w-10 text-right font-mono tabular-nums text-yellow-300 flex items-center justify-end gap-1">
-                    <Award className="h-3 w-3" aria-hidden />
-                    {r.certificates}
-                  </span>
+          ) : (
+            <>
+              <div className="rounded-xl border p-3 space-y-2" style={{ borderColor: `${accent}55` }}>
+                <p className="text-xs text-white/60">
+                  Your run: <span className="font-mono text-white">{myStats.xp} XP</span> ·{" "}
+                  <span className="font-mono text-white">{myStats.mastery}% mastery</span> ·{" "}
+                  <span className="font-mono text-white">{myStats.certificates}</span> certificate
+                  {myStats.certificates === 1 ? "" : "s"}
+                </p>
+                <div className="flex gap-2">
+                  <Input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your hacker name"
+                    aria-label="Hacker name"
+                    className="bg-white/5 border-white/15 text-white placeholder:text-white/35"
+                  />
+                  <Button variant="cyber" onClick={submit} disabled={busy}>
+                    <UploadCloud className="h-4 w-4" /> Post
+                  </Button>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 px-3 text-[10px] font-mono uppercase tracking-wider text-white/35">
+                  <span className="w-6">#</span>
+                  <span className="flex-1">Hacker</span>
+                  <span className="w-14 text-right">XP</span>
+                  <span className="w-12 text-right">Mast.</span>
+                  <span className="w-10 text-right">Cert</span>
+                </div>
+                {rows.length === 0 && !loading && (
+                  <p className="text-sm text-white/55 px-3 py-6 text-center">
+                    No scores yet — be the first to post one.
+                  </p>
+                )}
+                {rows.map((r, i) => {
+                  const mine = r.user_id === userId;
+                  return (
+                    <div
+                      key={r.user_id}
+                      className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${
+                        mine ? "border-primary/50 bg-primary/10" : "border-white/10 bg-white/[0.03]"
+                      }`}
+                    >
+                      <span className="w-6 font-mono font-bold" style={{ color: medal(i) }}>
+                        {i + 1}
+                      </span>
+                      <span className="flex-1 min-w-0 truncate font-semibold text-white">
+                        {r.hacker_name}
+                        {mine && <span className="ml-2 text-[10px] uppercase tracking-wider text-primary">you</span>}
+                      </span>
+                      <span className="w-14 text-right font-mono tabular-nums text-white/85">{r.xp}</span>
+                      <span className="w-12 text-right font-mono tabular-nums text-[#22d3ee] flex items-center justify-end gap-1">
+                        <Brain className="h-3 w-3" aria-hidden />
+                        {r.mastery}
+                      </span>
+                      <span className="w-10 text-right font-mono tabular-nums text-yellow-300 flex items-center justify-end gap-1">
+                        <Award className="h-3 w-3" aria-hidden />
+                        {r.certificates}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10" onClick={onClose}>
             <ArrowLeft className="h-4 w-4" /> Back to grid

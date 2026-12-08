@@ -15,6 +15,13 @@
       "when": 1795773176702,
       "tag": "0001_persist_safety_coach_gateway_denials",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796751712531,
+      "tag": "0002_restrict_leaderboard_reads_to_signed_in_players",
+      "breakpoints": true
     }
   ]
 }
